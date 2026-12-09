@@ -4,6 +4,9 @@ import { router } from '@inertiajs/react';
 export default function Index({ tasks }) {
   const [items, setItems] = useState(tasks);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [editingTaskId, setEditingTaskId] = useState(null);
+  const [editingName, setEditingName] = useState('');
+  const [editingPriority, setEditingPriority] = useState(1);
 
   const onDragEnd = (result) => {
     if (!result.destination) return;
@@ -19,9 +22,22 @@ export default function Index({ tasks }) {
     }, { preserveScroll: true, preserveState: true, only: [] });
   };
 
-  const openEditModal = (task) => {
+  const submitEdit = (e) => {
+    e.preventDefault();
+    console.log('submit edit')
+  };
 
-    console.log('edit')
+  const closeEditModal = () => {
+    setIsEditModalOpen(false);
+    setEditingTaskId(null);
+    setEditingName('');
+    setEditingPriority(1);
+  };
+
+  const openEditModal = (task) => {
+    setEditingTaskId(task.id);
+    setEditingName(task.name);
+    setEditingPriority(task.priority);
     setIsEditModalOpen(true);
   }
 
@@ -97,10 +113,13 @@ export default function Index({ tasks }) {
       {isEditModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 px-4">
           <form
+            onSubmit={submitEdit}
             className="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-2xl shadow-slate-950/70"
           >
             <h3 className="text-lg font-semibold text-white">Modify task</h3>
             <input
+              value={editingName}
+              onChange={(e) => setEditingName(e.target.value)}
               placeholder="Task name"
               className="mt-4 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
               autoFocus
@@ -108,6 +127,8 @@ export default function Index({ tasks }) {
             <input
               type="number"
               min="1"
+              value={editingPriority}
+              onChange={(e) => setEditingPriority(e.target.value)}
               placeholder="Priority"
               className="mt-3 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
             />
@@ -120,6 +141,7 @@ export default function Index({ tasks }) {
               </button>
               <button
                 type="submit"
+                onClick={closeEditModal}
                 className="rounded-md bg-cyan-500 px-3 py-2 text-sm font-medium text-slate-950 transition hover:bg-cyan-400"
               >
                 Save
