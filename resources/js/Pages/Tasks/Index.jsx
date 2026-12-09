@@ -10,6 +10,10 @@ export default function Index({projects, tasks, selectedProjectId }) {
   const [editingName, setEditingName] = useState('');
   const [editingPriority, setEditingPriority] = useState(1);
 
+  useEffect(() => {
+    setItems(tasks);
+  }, [tasks]);
+
   const onDragEnd = (result) => {
     if (!result.destination) return;
 
@@ -46,7 +50,14 @@ export default function Index({projects, tasks, selectedProjectId }) {
 
   const submitEdit = (e) => {
     e.preventDefault();
-    console.log('submit edit')
+    if (!editingTaskId || !editingName.trim()) return;
+
+    router.put(`/tasks/${editingTaskId}`, {
+      name: editingName,
+      priority: Number(editingPriority),
+    }, {
+      onSuccess: closeEditModal,
+    });
   };
 
   const closeEditModal = () => {
@@ -75,9 +86,7 @@ export default function Index({projects, tasks, selectedProjectId }) {
       <div className="mx-auto max-w-3xl">
 
         <div className="mb-8">
-          <p className="text-xs uppercase tracking-[0.3em] text-cyan-300/80">Task Manager</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white">Tasks</h1>
-          <p className="mt-2 text-sm text-slate-400">Plan and reorder your work like an experience timeline.</p>
         </div>
 
         <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-xl shadow-cyan-950/20 sm:p-6">
