@@ -17,8 +17,6 @@ class TaskController extends Controller
         $tasks = $projectId
             ? Task::where('project_id', $projectId)->orderBy('priority')->get()
             : [];
-//        dd('query!', Task::where('project_id', (int) $projectId)->orderBy('priority')->get());
-//        dd('$tasks!', $tasks);
 
         return Inertia::render('Tasks/Index', [
             'projects' => $projects,
