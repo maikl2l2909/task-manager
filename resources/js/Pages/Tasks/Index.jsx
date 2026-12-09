@@ -135,13 +135,13 @@ export default function Index({ tasks }) {
             <div className="mt-5 flex justify-end gap-2">
               <button
                 type="button"
+                onClick={closeEditModal}
                 className="rounded-md border border-slate-600 px-3 py-2 text-sm text-slate-200 transition hover:border-slate-500"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                onClick={closeEditModal}
                 className="rounded-md bg-cyan-500 px-3 py-2 text-sm font-medium text-slate-950 transition hover:bg-cyan-400"
               >
                 Save
