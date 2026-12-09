@@ -25,6 +25,12 @@ class TaskController extends Controller
         ]);
     }
 
+    public function destroy(Task $task)
+    {
+        $task->delete();
+        return back();
+    }
+
     public function reorder(Request $request)
     {
         $data = $request->validate([

@@ -18,6 +18,13 @@ export default function Index({ tasks }) {
     }, { preserveScroll: true, preserveState: true, only: [] });
   };
 
+  const handleDelete = (taskId) => {
+    if (window.confirm('Do you want to delete?')) {
+      setItems(tasks.filter((task) => task.id !== taskId))
+      router.delete(`/tasks/${taskId}`);
+    }
+  }
+
   return (
     <div className="min-h-screen bg-slate-950 px-4 py-10 text-slate-100">
     <div className="mx-auto max-w-3xl">
@@ -61,7 +68,7 @@ export default function Index({ tasks }) {
                             </button>
                             <button
                               type="button"
-                              // onClick={() => handleDelete(task.id)}
+                              onClick={() => handleDelete(task.id)}
                               className="rounded-md border border-rose-500/40 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/10"
                             >
                               Delete
