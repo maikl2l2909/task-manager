@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
+#[Fillable(['name'])]
 class Project extends Model
 {
-    protected $fillable = ['name'];
-
     public function tasks()
     {
         return $this->hasMany(Task::class)->orderBy('priority');

@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
+#[Fillable(['project_id', 'name', 'priority'])]
 class Task extends Model
 {
-    protected $fillable = ['project_id', 'name', 'priority'];
 }

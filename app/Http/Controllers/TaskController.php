@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Project;
+use App\Models\Task;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -9,7 +11,17 @@ class TaskController extends Controller
 {
     public function index(Request $request)
     {
+        $projects = Project::all(['id', 'name']);
+        $projectId = $request->input('project_id', $projects->first()?->id);
+
+        $tasks = $projectId
+            ? Task::where('project_id', $projectId)->orderBy('priority')->get()
+            : [];
+
         return Inertia::render('Tasks/Index', [
+            'projects' => $projects,
+            'tasks' => $tasks,
+            'selectedProjectId' => (int) $projectId,
         ]);
     }
 }
