@@ -24,4 +24,18 @@ class TaskController extends Controller
             'selectedProjectId' => (int) $projectId,
         ]);
     }
+
+    public function reorder(Request $request)
+    {
+        $data = $request->validate([
+            'order' => 'required|array',
+            'order.*' => 'integer|exists:tasks,id',
+        ]);
+
+        foreach ($data['order'] as $index => $taskId) {
+            Task::where('id', $taskId)->update(['priority' => $index + 1]);
+        }
+
+        return back();
+    }
 }

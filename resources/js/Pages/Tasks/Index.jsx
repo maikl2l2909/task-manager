@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
+import { router } from '@inertiajs/react';
 export default function Index({ tasks }) {
   const [items, setItems] = useState(tasks);
 
