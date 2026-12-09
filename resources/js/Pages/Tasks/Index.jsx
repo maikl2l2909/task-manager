@@ -3,6 +3,7 @@ import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import { router } from '@inertiajs/react';
 export default function Index({ tasks }) {
   const [items, setItems] = useState(tasks);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   const onDragEnd = (result) => {
     if (!result.destination) return;
@@ -17,6 +18,12 @@ export default function Index({ tasks }) {
       order: reordered.map((t) => t.id),
     }, { preserveScroll: true, preserveState: true, only: [] });
   };
+
+  const openEditModal = (task) => {
+
+    console.log('edit')
+    setIsEditModalOpen(true);
+  }
 
   const handleDelete = (taskId) => {
     if (window.confirm('Do you want to delete?')) {
@@ -61,7 +68,7 @@ export default function Index({ tasks }) {
                           <div className="flex gap-2">
                             <button
                               type="button"
-                              // onClick={() => openEditModal(task)}
+                              onClick={() => openEditModal(task)}
                               className="rounded-md border border-slate-600 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400 hover:text-cyan-300"
                             >
                               Modify
@@ -86,6 +93,41 @@ export default function Index({ tasks }) {
         </div>
       </DragDropContext>
     </div>
+
+      {isEditModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 px-4">
+          <form
+            className="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-2xl shadow-slate-950/70"
+          >
+            <h3 className="text-lg font-semibold text-white">Modify task</h3>
+            <input
+              placeholder="Task name"
+              className="mt-4 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+              autoFocus
+            />
+            <input
+              type="number"
+              min="1"
+              placeholder="Priority"
+              className="mt-3 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+            />
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                className="rounded-md border border-slate-600 px-3 py-2 text-sm text-slate-200 transition hover:border-slate-500"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="rounded-md bg-cyan-500 px-3 py-2 text-sm font-medium text-slate-950 transition hover:bg-cyan-400"
+              >
+                Save
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   )
 }
