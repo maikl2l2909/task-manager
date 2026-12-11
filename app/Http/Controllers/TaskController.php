@@ -25,6 +25,19 @@ class TaskController extends Controller
         ]);
     }
 
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'project_id' => 'required|exists:projects,id',
+            'name' => 'required|string|max:255',
+            'priority' => 'required|integer|min:1',
+        ]);
+
+        Task::create($data);
+
+        return back();
+    }
+
     public function destroy(Task $task)
     {
         $task->delete();
@@ -41,7 +54,6 @@ class TaskController extends Controller
         foreach ($data['order'] as $index => $taskId) {
             Task::where('id', $taskId)->update(['priority' => $index + 1]);
         }
-
         return back();
     }
 }
