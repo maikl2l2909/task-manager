@@ -9,6 +9,7 @@ export default function Index({projects, tasks, selectedProjectId }) {
   const [editingTaskId, setEditingTaskId] = useState(null);
   const [editingName, setEditingName] = useState('');
   const [editingPriority, setEditingPriority] = useState(1);
+  const [originalPriority, setOriginalPriority] = useState(null)
   const usedPriorities = tasks.map((task) => task.priority);
   const maxUsed = usedPriorities.length ? Math.max(...usedPriorities) : 0;
   const MAX_PRIORITY = maxUsed + 10;
@@ -51,7 +52,6 @@ export default function Index({projects, tasks, selectedProjectId }) {
     }, {
       onSuccess: () => {
         setNewTaskName('');
-        setNewTaskPriority(1);
       },
     });
   };
@@ -79,6 +79,7 @@ export default function Index({projects, tasks, selectedProjectId }) {
     setEditingTaskId(task.id);
     setEditingName(task.name);
     setEditingPriority(task.priority);
+    setOriginalPriority(task.priority);
     setIsEditModalOpen(true);
   }
 
@@ -212,14 +213,19 @@ export default function Index({projects, tasks, selectedProjectId }) {
               className="mt-4 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
               autoFocus
             />
-            <input
-              type="number"
-              min="1"
+            <select
               value={editingPriority}
               onChange={(e) => setEditingPriority(e.target.value)}
-              placeholder="Priority"
-              className="mt-3 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
-            />
+              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+            >
+              {[... new Set([...availablePriorities, originalPriority])]
+                .sort((a, b) => a - b)
+                .map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
             <div className="mt-5 flex justify-end gap-2">
               <button
                 type="button"

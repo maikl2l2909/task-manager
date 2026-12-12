@@ -38,6 +38,16 @@ class TaskController extends Controller
         return back();
     }
 
+    public function update(Request $request, Task $task)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'priority' => 'required|integer|min:1',
+        ]);
+        $task->update($data);
+        return back();
+    }
+
     public function destroy(Task $task)
     {
         $task->delete();
