@@ -9,6 +9,14 @@ export default function Index({projects, tasks, selectedProjectId }) {
   const [editingTaskId, setEditingTaskId] = useState(null);
   const [editingName, setEditingName] = useState('');
   const [editingPriority, setEditingPriority] = useState(1);
+  const usedPriorities = tasks.map((task) => task.priority);
+  const maxUsed = usedPriorities.length ? Math.max(...usedPriorities) : 0;
+  const MAX_PRIORITY = maxUsed + 10;
+  const availablePriorities = Array.from({ length: MAX_PRIORITY }, (_, i) => i + 1).filter((p) => !usedPriorities.includes(p));
+
+  useEffect(() => {
+    setNewTaskPriority(availablePriorities[0] ?? 1);
+  }, [availablePriorities.join(",")]);
 
   useEffect(() => {
     setItems(tasks);
@@ -109,14 +117,17 @@ export default function Index({projects, tasks, selectedProjectId }) {
               placeholder="New task name"
               className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
             />
-            <input
-              type="number"
-              min="1"
+            <select
               value={newTaskPriority}
               onChange={(e) => setNewTaskPriority(e.target.value)}
-              placeholder="Priority"
-              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
-            />
+              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+            >
+              {availablePriorities.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
             <button
               type="submit"
               className="rounded-lg bg-cyan-500 px-4 py-2 text-sm font-medium text-slate-950 transition hover:bg-cyan-400"
