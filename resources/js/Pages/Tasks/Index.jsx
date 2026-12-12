@@ -216,7 +216,7 @@ export default function Index({projects, tasks, selectedProjectId }) {
             <select
               value={editingPriority}
               onChange={(e) => setEditingPriority(e.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+              className="mt-3 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
             >
               {[... new Set([...availablePriorities, originalPriority])]
                 .sort((a, b) => a - b)
