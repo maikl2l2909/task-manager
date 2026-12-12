@@ -1,8 +1,8 @@
 # Task Manager
 
-A task management application built with Laravel, Inertia.js, React, TailWind.
+A task management application built with Laravel, Docker Compose, Inertia.js, React, TailWind.
 
-### 2. Install dependencies and set up the app
+Install dependencies and set up the app
 
 The fastest way to get everything ready:
 
@@ -23,8 +23,7 @@ If you prefer to run the steps manually:
 composer install
 cp .env.example .env
 docker compose up -d
-#php artisan key:generate
-docker compose exec app php artisan migrate
-#npm install
-#npm run build
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan migrate --seed
+Open [http://localhost:8000](http://localhost:8000) in your browser. The app redirects to `/tasks`.
 ```
