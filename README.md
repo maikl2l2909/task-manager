@@ -25,5 +25,5 @@ cp .env.example .env
 docker compose up -d
 docker compose exec app php artisan key:generate
 docker compose exec app php artisan migrate --seed
-Open [http://localhost:8000](http://localhost:8000) in your browser. The app redirects to `/tasks`.
 ```
+Open [http://localhost:8000](http://localhost:8000) in your browser. The app redirects to `/tasks`.
